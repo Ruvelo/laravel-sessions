@@ -1,0 +1,83 @@
+{
+    "name": "ruvelo/laravel-sessions",
+    "description": "Where you're signed in, for Laravel: active sessions people can sign out, sign-in history and new-device emails, with readable device names from ruvelo/laravel-device.",
+    "keywords": [
+        "laravel",
+        "sessions",
+        "browser-sessions",
+        "devices",
+        "authentication-log",
+        "login-history",
+        "new-device",
+        "security"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "homepage": "https://github.com/Ruvelo/laravel-sessions",
+    "authors": [
+        {
+            "name": "François Bultez",
+            "homepage": "https://github.com/francoisbultez",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.4.1|^13.0",
+        "ruvelo/laravel-device": "^1.1"
+    },
+    "require-dev": {
+        "filament/widgets": "^4.14|^5.0",
+        "larastan/larastan": "^3.13",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "suggest": {
+        "filament/widgets": "Shows a person's sessions in a Filament panel (Ruvelo\\Sessions\\Integrations\\Filament\\SessionsWidget)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Ruvelo\\Sessions\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ruvelo\\Sessions\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ruvelo\\Sessions\\SessionsServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "support": {
+        "issues": "https://github.com/Ruvelo/laravel-sessions/issues",
+        "source": "https://github.com/Ruvelo/laravel-sessions"
+    },
+    "scripts-descriptions": {
+        "test": "Run the test suite",
+        "lint": "Check code style",
+        "format": "Fix code style",
+        "analyse": "Run static analysis",
+        "check": "Lint, analyse and test: what CI runs"
+    }
+}

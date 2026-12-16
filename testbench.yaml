@@ -1,0 +1,5 @@
+# Used by vendor/bin/testbench and by Larastan, which boots this app to
+# check that view names such as sessions::index exist.
+providers:
+  - Ruvelo\Device\DeviceServiceProvider
+  - Ruvelo\Sessions\SessionsServiceProvider
