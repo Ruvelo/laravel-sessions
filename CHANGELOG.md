@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-16
+
+### Added
+
+- Active sessions for apps on Laravel's session guard, with any session driver: each sign-in gets a row in `auth_sessions` (device, IP address, optional location, last activity), recorded from Laravel's `Login` event, with no change to the app's login code.
+- Signing sessions out: one, all others, or all. A signed-out browser is signed out on its next request by the `TrackSessions` middleware, which runs before `auth`. The user's remember token is replaced so the browser can't sign back in with its cookie (`forget_remember_me`).
+- Sign-in history in `auth_sign_ins`: successful sign-ins and wrong passwords for existing accounts, with the device and whether it was new or came through "Remember me".
+- New-device emails (`NewSignIn`): sent when an account is signed in to from a browser that hasn't signed in to it before (known by an encrypted cookie), never on an account's first sign-in. The button is a signed, expiring link to a "Was this you?" page that signs that session, or every session, out. Opening the link changes nothing. Queueable, with configurable channels and class.
+- AI agents and scripts named as such ("AI agent: ChatGPT-User", "Script: curl") on the page, in the API and in the email, from ruvelo/laravel-device.
+- A page at `/settings/sessions`, the `<x-sessions::list />` Blade component for the starter kits' settings pages, a JSON API at `/api/sessions` for React, Vue and Inertia, and a Filament widget (`SessionsWidget`).
+- Password confirmation before signing out, through the app's `password.confirm` route when it has one (423 from the API).
+- Every session is signed out on a password reset (`on_password_reset`).
+- Locations from Cloudflare, CloudFront or Vercel headers, or your own `LocationResolver`. Off by default.
+- `sessions:prune`, scheduled daily: ends expired sessions, deletes ended sessions and sign-ins older than `keep_days` (90).
+- `NewDeviceSignIn` and `SessionRevoked` events, and the `Sessions` PHP API.
+- Laravel Boost guidelines.
