@@ -22,3 +22,6 @@ All notable changes to this project are documented here. The format follows
 - `sessions:prune`, scheduled daily: ends expired sessions, deletes ended sessions and sign-ins older than `keep_days` (90).
 - `NewDeviceSignIn` and `SessionRevoked` events, and the `Sessions` PHP API.
 - Laravel Boost guidelines.
+
+[Unreleased]: https://github.com/Ruvelo/laravel-sessions/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Ruvelo/laravel-sessions/releases/tag/v1.0.0
