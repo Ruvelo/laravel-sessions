@@ -1,5 +1,5 @@
 @once
-<style>
+<style @if (\Illuminate\Support\Facades\Vite::cspNonce()) nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" @endif>
     @include('sessions::partials.tokens', ['scope' => '.sessions-page', 'system' => '.sessions-layout .sessions-page, .sessions-page.sessions-theme-system'])
     .sessions-page { color: var(--sessions-ink); font: 400 15px/1.6 var(--sessions-sans); -webkit-font-smoothing: antialiased; }
     .sessions-page.sessions-embed { font: inherit; }

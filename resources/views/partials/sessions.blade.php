@@ -2,18 +2,18 @@
 @php($canSignOut = \Illuminate\Support\Facades\Route::has('sessions.destroy'))
 <section class="sessions-block" aria-labelledby="sessions-active-title">
     <div class="sessions-block-head">
-        <h2 id="sessions-active-title" @if (! ($heading ?? true)) class="sessions-sr" @endif>Where you're signed in</h2>
+        <h2 id="sessions-active-title" @if (! ($heading ?? true)) class="sessions-sr" @endif>{{ __('sessions::sessions.active.heading') }}</h2>
         @if ($canSignOut && $sessions->count() > 1)
             <form method="post" action="{{ route('sessions.destroy-others') }}">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="sessions-btn sessions-btn--quiet">Sign out everywhere else</button>
+                <button type="submit" class="sessions-btn sessions-btn--quiet">{{ __('sessions::sessions.active.sign_out_others') }}</button>
             </form>
         @endif
     </div>
 
     @if ($sessions->isEmpty())
-        <p class="sessions-empty">No sessions yet: they show up here from the next page you open.</p>
+        <p class="sessions-empty">{{ __('sessions::sessions.active.empty') }}</p>
     @else
         <ul class="sessions-list">
             @foreach ($sessions as $session)
@@ -26,7 +26,7 @@
                         <p class="sessions-title">
                             <span>{{ $session->deviceLabel() }}</span>
                             @if ($current)
-                                <span class="sessions-chip sessions-chip--accent">This device</span>
+                                <span class="sessions-chip sessions-chip--accent">{{ __('sessions::sessions.active.this_device') }}</span>
                             @endif
                             @if ($automation !== null)
                                 <span class="sessions-chip sessions-chip--warn">{{ $automation }}</span>
@@ -38,21 +38,21 @@
                             @endif
                             @if ($session->location)<span>{{ $session->location }}</span>@endif
                             @if ($session->ip_address !== null)
-                                <span>IP {{ $session->ip_address }}</span>
+                                <span>{{ __('sessions::sessions.ip', ['ip' => $session->ip_address]) }}</span>
                             @endif
                             @if ($session->isActiveNow())
-                                <span>Active now</span>
+                                <span>{{ __('sessions::sessions.active.active_now') }}</span>
                             @elseif ($session->last_active_at !== null)
-                                <span>@include('sessions::partials.time', ['at' => $session->last_active_at, 'prefix' => 'Active '])</span>
+                                <span>@include('sessions::partials.time', ['at' => $session->last_active_at, 'label' => 'sessions::sessions.active.active_ago'])</span>
                             @endif
-                            <span>@include('sessions::partials.time', ['at' => $session->created_at, 'prefix' => 'Signed in '])</span>
+                            <span>@include('sessions::partials.time', ['at' => $session->created_at, 'label' => 'sessions::sessions.active.signed_in_ago'])</span>
                         </p>
                     </div>
                     @if ($canSignOut && ! $current)
                         <form method="post" action="{{ route('sessions.destroy', $session->id) }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="sessions-btn sessions-btn--quiet sessions-btn--small" aria-label="Sign out of {{ $session->deviceLabel() }}">Sign out</button>
+                            <button type="submit" class="sessions-btn sessions-btn--quiet sessions-btn--small" aria-label="{{ __('sessions::sessions.active.sign_out_of', ['device' => $session->deviceLabel()]) }}">{{ __('sessions::sessions.active.sign_out') }}</button>
                         </form>
                     @endif
                 </li>

@@ -18,6 +18,8 @@
 
 See where you're signed in, sign out any device, and get an email when a new one signs in. For any Laravel app with a login page, on any session driver.
 
+Built to [the Ruvelo Five](https://ruvelo.github.io/#five): compact, correct, clear, complete, customisable.
+
 ## Quick start
 
 ```
@@ -140,6 +142,19 @@ Laravel keeps one remember token per user, not one per browser. So when a sessio
 
 At `/settings/sessions` (`SESSIONS_PATH`), in the package's own layout. To put it in your app's layout, set `layout` to your layout view; the page fills its `content` section (`section`). Or turn the routes off and embed `<x-sessions::list />` wherever you like.
 
+The inline `<style>` tags carry your CSP nonce when you set one with `Vite::useCspNonce()`.
+
+### Translations
+
+Every string the package shows (the page, the "Was this you?" page, the email, flash and JSON messages, device labels such as "Chrome on macOS") is in `lang/en/sessions.php`, under the `sessions::` namespace, and follows the app's locale. To translate it, publish the file and add your language next to it:
+
+```
+php artisan vendor:publish --tag=sessions-lang
+cp -r lang/vendor/sessions/en lang/vendor/sessions/fr
+```
+
+Dates use the app's locale too (Carbon's `diffForHumans()` and `translatedFormat()`).
+
 ## For developers
 
 ### PHP API
@@ -250,7 +265,7 @@ php artisan vendor:publish --tag=sessions-config
 | `prune_at` | `'03:15'` | When `sessions:prune` runs; `null` to schedule it yourself |
 | `run_migrations` | `true` | Run the package's migration; `false` after publishing it (`--tag=sessions-migrations`) |
 
-The views can be published with `--tag=sessions-views`.
+The views can be published with `--tag=sessions-views`, the translations with `--tag=sessions-lang`.
 
 ## Contributing
 

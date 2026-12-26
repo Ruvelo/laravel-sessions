@@ -28,7 +28,7 @@ final class EnsureSignedIn
         }
 
         if ($user === null) {
-            abort_if($request->expectsJson(), 401, 'Sign in to see your sessions.');
+            abort_if($request->expectsJson(), 401, __('sessions::sessions.status.sign_in_required'));
 
             if (Route::has('login')) {
                 return redirect()->guest(route('login'));

@@ -31,7 +31,7 @@ final class SessionsController extends Controller
 
         Sessions::revoke($found);
 
-        return self::back()->with('sessions.status', 'Signed out of '.$found->deviceLabel().'.');
+        return self::back()->with('sessions.status', __('sessions::sessions.status.signed_out_of', ['device' => $found->deviceLabel()]));
     }
 
     public function destroyOthers(Request $request): RedirectResponse

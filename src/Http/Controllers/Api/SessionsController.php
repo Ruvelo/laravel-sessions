@@ -34,7 +34,7 @@ final class SessionsController extends Controller
 
         Sessions::revoke($found);
 
-        return response()->json(['message' => 'Signed out of '.$found->deviceLabel().'.']);
+        return response()->json(['message' => __('sessions::sessions.status.signed_out_of', ['device' => $found->deviceLabel()])]);
     }
 
     public function destroyOthers(Request $request): JsonResponse

@@ -46,6 +46,7 @@ src/Notifications/NewSignIn.php    The new-device email
 src/Support/DeviceLabel.php        "Safari on iPhone", "AI agent: ChatGPT-User"
 src/Http/Controllers/              The page, the email link's page, and Api/ for the JSON API
 resources/views/                   Blade views; partials/styles.blade.php carries the scoped styles
+lang/en/sessions.php               Every string the package shows
 ```
 
 ## Style
