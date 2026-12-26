@@ -47,7 +47,7 @@ final class HeaderLocation implements LocationResolver
         $code = strtoupper(trim($code));
 
         return match (true) {
-            $code === 'T1' => 'Tor network',
+            $code === 'T1' => (string) __('sessions::sessions.device.tor'),
             ! preg_match('/^[A-Z]{2}$/', $code) || $code === 'XX' => null,
             class_exists(Locale::class) => Locale::getDisplayRegion('-'.$code, app()->getLocale()) ?: $code,
             default => $code,

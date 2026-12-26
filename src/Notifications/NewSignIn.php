@@ -41,30 +41,35 @@ class NewSignIn extends Notification implements ShouldQueue
     {
         $app = (string) config('app.name');
         $mail = (new MailMessage)
-            ->subject("New sign-in to {$app}")
-            ->greeting('New sign-in to your account')
-            ->line("There was a new sign-in to your {$app} account, on a device that hasn't signed in to it before.");
+            ->subject(__('sessions::sessions.mail.subject', ['app' => $app]))
+            ->greeting(__('sessions::sessions.mail.greeting'))
+            ->line(__('sessions::sessions.mail.intro', ['app' => $app]));
+
+        // The keys stay English (a subclass may add its own); the labels are translated.
+        $labels = [
+            'Device' => __('sessions::sessions.mail.device'),
+            'Where' => __('sessions::sessions.mail.where'),
+            'When' => __('sessions::sessions.mail.when'),
+        ];
 
         foreach ($this->details() as $label => $value) {
-            $mail->line("**{$label}:** ".self::escape($value));
+            $mail->line('**'.($labels[$label] ?? $label).':** '.self::escape($value));
         }
 
         $device = $this->signIn->deviceInfo();
 
         if ($device->isBot) {
-            $name = self::escape($device->botName ?? 'unknown');
-            $mail->line($device->botCategory === BotCategory::AiAssistant
-                ? "This sign-in came through an AI agent ({$name}): a browser an AI assistant drives for someone."
-                : "This sign-in came from a program ({$name}), not a web browser.");
+            $name = self::escape($device->botName ?? __('sessions::sessions.device.unknown_bot'));
+            $mail->line(__($device->botCategory === BotCategory::AiAssistant ? 'sessions::sessions.mail.ai_agent' : 'sessions::sessions.mail.program', ['name' => $name]));
         }
 
-        $mail->line("If this was you, there's nothing to do.");
+        $mail->line(__('sessions::sessions.mail.was_you'));
 
         $url = $this->secureUrl();
 
         return $url === null
-            ? $mail->line("If it wasn't, change your password now.")
-            : $mail->line("If it wasn't, sign that session out and change your password:")->action('Sign that session out', $url);
+            ? $mail->line(__('sessions::sessions.mail.change_password'))
+            : $mail->line(__('sessions::sessions.mail.sign_out_and_change'))->action(__('sessions::sessions.mail.sign_out'), $url);
     }
 
     /**
@@ -77,7 +82,7 @@ class NewSignIn extends Notification implements ShouldQueue
         $details = $this->details();
 
         return [
-            'title' => 'New sign-in: '.$details['Device'],
+            'title' => __('sessions::sessions.mail.title', ['device' => $details['Device']]),
             'body' => implode(' · ', array_filter([$details['Where'] ?? null, $details['When']])),
             'url' => Route::has('sessions.index') ? route('sessions.index') : null,
             'session_id' => $this->session->getKey(),
@@ -107,7 +112,7 @@ class NewSignIn extends Notification implements ShouldQueue
         return array_filter([
             'Device' => $this->signIn->deviceLabel(),
             'Where' => $where === [] ? null : implode(', ', $where),
-            'When' => $this->signIn->created_at->copy()->setTimezone(is_string($timezone) ? $timezone : 'UTC')->format('j F Y, H:i T'),
+            'When' => $this->signIn->created_at->copy()->setTimezone(is_string($timezone) ? $timezone : 'UTC')->translatedFormat('j F Y, H:i T'),
         ], fn (?string $value): bool => $value !== null);
     }
 

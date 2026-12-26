@@ -1,6 +1,6 @@
 @extends($sessionsLayout)
 
-@section('title', 'Sessions')
+@section('title', __('sessions::sessions.title'))
 
 @section($sessionsSection)
 @include('sessions::partials.styles')
@@ -9,8 +9,8 @@
         @include('sessions::partials.flash')
 
         <div class="sessions-head">
-            <h1>Sessions</h1>
-            <p class="sessions-sub">These browsers are signed in to your account. If you don't recognise one, sign it out, then change your password.</p>
+            <h1>{{ __('sessions::sessions.title') }}</h1>
+            <p class="sessions-sub">{{ __('sessions::sessions.intro') }}</p>
         </div>
 
         @include('sessions::partials.sessions', ['sessions' => $sessions])

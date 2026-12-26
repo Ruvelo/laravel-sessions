@@ -19,11 +19,11 @@ final class DeviceLabel
         $platform = self::platform($device);
 
         return match (true) {
-            $browser !== null && $platform !== null => "{$browser} on {$platform}",
+            $browser !== null && $platform !== null => __('sessions::sessions.device.on', ['browser' => $browser, 'platform' => $platform]),
             $browser !== null => $browser,
             $platform !== null => $platform,
             $device->botName !== null => $device->botName,
-            default => 'Unknown device',
+            default => __('sessions::sessions.device.unknown'),
         };
     }
 
@@ -55,12 +55,12 @@ final class DeviceLabel
             return null;
         }
 
-        $name = $device->botName ?? 'unknown';
+        $name = $device->botName ?? __('sessions::sessions.device.unknown_bot');
 
         return match ($device->botCategory) {
-            BotCategory::AiAssistant => "AI agent: {$name}",
-            BotCategory::Tool => "Script: {$name}",
-            null => "Bot: {$name}",
+            BotCategory::AiAssistant => __('sessions::sessions.device.ai_agent', ['name' => $name]),
+            BotCategory::Tool => __('sessions::sessions.device.script', ['name' => $name]),
+            null => __('sessions::sessions.device.bot', ['name' => $name]),
             default => $device->botCategory->label().": {$name}",
         };
     }
@@ -71,8 +71,8 @@ final class DeviceLabel
 
         return match (true) {
             $device->isMobile() && $device->brand === 'Apple' && $device->model !== null => $device->model,
-            $device->type === DeviceType::Tv => trim(($device->brand ?? '').' TV'),
-            $device->type === DeviceType::Console => $device->model ?? $device->brand ?? 'Games console',
+            $device->type === DeviceType::Tv => trim((string) __('sessions::sessions.device.tv', ['brand' => $device->brand ?? ''])),
+            $device->type === DeviceType::Console => $device->model ?? $device->brand ?? (string) __('sessions::sessions.device.console'),
             // A User-Agent says "Windows NT 10.0" on Windows 11 too: only Client Hints tell them apart.
             $os->name === 'Windows' => $device->usedClientHints && $os->version !== null ? 'Windows '.$os->major() : 'Windows',
             default => $os->name,

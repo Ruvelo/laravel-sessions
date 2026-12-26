@@ -32,10 +32,6 @@ abstract class Controller extends BaseController
 
     protected static function signedOutOthers(int $count): string
     {
-        return match ($count) {
-            0 => 'There were no other sessions to sign out.',
-            1 => 'Signed out of 1 other session.',
-            default => "Signed out of {$count} other sessions.",
-        };
+        return trans_choice('sessions::sessions.status.signed_out_others', $count, ['count' => $count]);
     }
 }

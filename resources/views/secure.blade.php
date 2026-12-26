@@ -1,6 +1,6 @@
 @extends($sessionsLayout)
 
-@section('title', 'Secure your account')
+@section('title', __('sessions::sessions.secure.title'))
 
 @section($sessionsSection)
 @include('sessions::partials.styles')
@@ -13,13 +13,13 @@
 
         @if ($session->ended_at === null)
             <div class="sessions-head">
-                <h1>Was this you?</h1>
-                <p class="sessions-sub">This session started on a device that hadn't signed in to your account before.</p>
+                <h1>{{ __('sessions::sessions.secure.was_this_you') }}</h1>
+                <p class="sessions-sub">{{ __('sessions::sessions.secure.new_device') }}</p>
             </div>
         @else
             <div class="sessions-head">
-                <h1>That session is signed out</h1>
-                <p class="sessions-sub">It can't use your account any more. If it wasn't you, change your password now: whoever signed in knew it.</p>
+                <h1>{{ __('sessions::sessions.secure.signed_out') }}</h1>
+                <p class="sessions-sub">{{ __('sessions::sessions.secure.signed_out_body') }}</p>
             </div>
         @endif
 
@@ -35,9 +35,9 @@
                 <p class="sessions-meta">
                     @if ($session->location)<span>{{ $session->location }}</span>@endif
                     @if ($session->ip_address !== null)
-                        <span>IP {{ $session->ip_address }}</span>
+                        <span>{{ __('sessions::sessions.ip', ['ip' => $session->ip_address]) }}</span>
                     @endif
-                    <span>@include('sessions::partials.time', ['at' => $session->created_at, 'prefix' => 'Signed in '])</span>
+                    <span>@include('sessions::partials.time', ['at' => $session->created_at, 'label' => 'sessions::sessions.active.signed_in_ago'])</span>
                 </p>
             </div>
         </div>
@@ -46,23 +46,23 @@
             <div class="sessions-actions">
                 <form method="post" action="{{ $action }}">
                     @csrf
-                    <button type="submit" class="sessions-btn sessions-btn--danger">Sign out that session</button>
+                    <button type="submit" class="sessions-btn sessions-btn--danger">{{ __('sessions::sessions.secure.sign_out') }}</button>
                 </form>
                 @if ($others > 1)
                     <form method="post" action="{{ $action }}">
                         @csrf
                         <input type="hidden" name="scope" value="all">
-                        <button type="submit" class="sessions-btn sessions-btn--quiet">Sign out all {{ $others }} sessions</button>
+                        <button type="submit" class="sessions-btn sessions-btn--quiet">{{ __('sessions::sessions.secure.sign_out_all', ['count' => $others]) }}</button>
                     </form>
                 @endif
             </div>
-            <p class="sessions-note">If it was you, close this page: nothing changes until you press a button.</p>
+            <p class="sessions-note">{{ __('sessions::sessions.secure.if_you') }}</p>
         @else
             <div class="sessions-actions">
                 @if (! $signedIn && \Illuminate\Support\Facades\Route::has('password.request'))
-                    <a class="sessions-btn" href="{{ route('password.request') }}">Change your password</a>
+                    <a class="sessions-btn" href="{{ route('password.request') }}">{{ __('sessions::sessions.secure.change_password') }}</a>
                 @elseif ($signedIn && \Illuminate\Support\Facades\Route::has('sessions.index'))
-                    <a class="sessions-btn" href="{{ route('sessions.index') }}">Review your sessions</a>
+                    <a class="sessions-btn" href="{{ route('sessions.index') }}">{{ __('sessions::sessions.secure.review') }}</a>
                 @endif
             </div>
         @endif

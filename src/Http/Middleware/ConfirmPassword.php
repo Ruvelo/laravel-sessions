@@ -32,7 +32,7 @@ final class ConfirmPassword
         }
 
         if ($request->expectsJson()) {
-            return response()->json(['message' => 'Password confirmation required.'], 423);
+            return response()->json(['message' => __('sessions::sessions.status.password_required')], 423);
         }
 
         $back = $request->isMethod('GET') ? $request->fullUrl() : url()->previous(route('sessions.index'));

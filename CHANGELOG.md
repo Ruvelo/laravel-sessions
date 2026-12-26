@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
+### Added
+
+- Translations. Every string the package shows (both pages, the Filament widget, the new-device email and its database payload, flash and JSON messages, device labels) now comes from `lang/en/sessions.php` (`sessions::sessions.*`) and follows the app's locale. Publish with `--tag=sessions-lang`. The English wording is unchanged; apostrophes in the pages are now HTML-escaped (`&#039;`), which renders the same.
+- The inline `<style>` tags carry the CSP nonce set with `Vite::useCspNonce()`. No change without one.
+- CI runs the suite on MySQL 8.4, MariaDB 11 and PostgreSQL 17 as well as SQLite.
+
+### Changed
+
+- Dates in the email and in the page's tooltips use `translatedFormat()`, so month names follow the locale (identical in English).
+- The `time` partial takes a translation key (`label`, with `:time`) instead of an English `prefix`; `prefix` still works in published views.
+
 ## [1.0.0] - 2026-12-16
 
 ### Added
@@ -23,5 +36,6 @@ All notable changes to this project are documented here. The format follows
 - `NewDeviceSignIn` and `SessionRevoked` events, and the `Sessions` PHP API.
 - Laravel Boost guidelines.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-sessions/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-sessions/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Ruvelo/laravel-sessions/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ruvelo/laravel-sessions/releases/tag/v1.0.0

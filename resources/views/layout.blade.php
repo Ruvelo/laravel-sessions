@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex">
     <meta name="referrer" content="no-referrer">
     <title>@yield('title') · {{ config('app.name') }}</title>
-    <style>
+    <style @if (\Illuminate\Support\Facades\Vite::cspNonce()) nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" @endif>
         @include('sessions::partials.tokens', ['scope' => 'body.sessions-layout'])
         body.sessions-layout { margin: 0; background: var(--sessions-bg); color-scheme: light dark; }
         body.sessions-layout::before { content: ""; position: fixed; inset: 0 0 auto; height: 3px; z-index: 20; background: linear-gradient(90deg, var(--sessions-accent), var(--sessions-accent-2)); }
@@ -25,6 +25,6 @@
 
     @yield('content')
 
-    <footer class="sessions-foot">Powered by <a href="https://github.com/Ruvelo/laravel-sessions">Laravel Sessions</a> by Ruvelo</footer>
+    <footer class="sessions-foot">{{ __('sessions::sessions.powered_by') }} <a href="https://github.com/Ruvelo/laravel-sessions">Laravel Sessions</a> {{ __('sessions::sessions.by_ruvelo') }}</footer>
 </body>
 </html>

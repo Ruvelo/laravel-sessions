@@ -38,10 +38,10 @@ final class SecureAccountController extends Controller
 
         if ($request->input('scope') === 'all' && $user instanceof Model) {
             $count = Sessions::revokeAll($user);
-            $message = $count === 1 ? 'Signed out of 1 session.' : "Signed out of {$count} sessions.";
+            $message = trans_choice('sessions::sessions.status.signed_out_all', $count, ['count' => $count]);
         } else {
             Sessions::revoke($found);
-            $message = 'That session is signed out.';
+            $message = __('sessions::sessions.status.session_signed_out');
         }
 
         // Back to the same signed page, which now says it's done.

@@ -35,6 +35,7 @@ final class SessionsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadViewsFrom(__DIR__.'/../resources/views', 'sessions');
+        $this->loadTranslationsFrom(__DIR__.'/../lang', 'sessions');
         Blade::component(SessionList::class, 'sessions::list');
 
         View::composer(['sessions::index', 'sessions::secure'], function ($view): void {
@@ -90,6 +91,10 @@ final class SessionsServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__.'/../resources/views' => $this->app->resourcePath('views/vendor/sessions'),
             ], 'sessions-views');
+
+            $this->publishes([
+                __DIR__.'/../lang' => $this->app->langPath('vendor/sessions'),
+            ], 'sessions-lang');
 
             $this->publishesMigrations([
                 __DIR__.'/../database/migrations' => $this->app->databasePath('migrations'),

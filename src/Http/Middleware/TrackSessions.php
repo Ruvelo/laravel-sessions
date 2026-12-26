@@ -82,7 +82,7 @@ final class TrackSessions
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        $request->session()->flash('sessions.status', 'You were signed out from another device.');
+        $request->session()->flash('sessions.status', __('sessions::sessions.status.signed_out_elsewhere'));
     }
 
     private function requiresAuthentication(Request $request): bool

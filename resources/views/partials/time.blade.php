@@ -1,1 +1,1 @@
-<time datetime="{{ $at->toIso8601String() }}" title="{{ $at->copy()->setTimezone(config('app.timezone') ?: 'UTC')->format('j M Y, H:i T') }}">{{ $prefix ?? '' }}{{ $at->diffForHumans() }}</time>
+<time datetime="{{ $at->toIso8601String() }}" title="{{ $at->copy()->setTimezone(config('app.timezone') ?: 'UTC')->translatedFormat('j M Y, H:i T') }}">@isset($label){{ __($label, ['time' => $at->diffForHumans()]) }}@else{{ $prefix ?? '' }}{{ $at->diffForHumans() }}@endisset</time>
