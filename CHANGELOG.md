@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
 ### Added
 
 - The pages can sit inside your own layout, in your colours, with no views to publish: `SESSIONS_LAYOUT` and `SESSIONS_SECTION` (or the shared `RUVELO_LAYOUT` and `RUVELO_SECTION`) name your layout and its section, `SESSIONS_HEAD_SECTION` puts the styles in your `<head>`, and the `--ruvelo-*` CSS variables carry your colours, font and radius. `<x-sessions::list />` takes the same variables. Without them nothing changes.
@@ -45,6 +47,7 @@ All notable changes to this project are documented here. The format follows
 - `NewDeviceSignIn` and `SessionRevoked` events, and the `Sessions` PHP API.
 - Laravel Boost guidelines.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-sessions/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-sessions/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Ruvelo/laravel-sessions/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Ruvelo/laravel-sessions/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Ruvelo/laravel-sessions/releases/tag/v1.0.0
