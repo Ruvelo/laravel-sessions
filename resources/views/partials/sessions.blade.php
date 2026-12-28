@@ -20,7 +20,7 @@
                 @php($current = $session->isCurrent())
                 @php($automation = $session->automation())
                 @php($hardware = \Ruvelo\Sessions\Support\DeviceLabel::hardware($session->deviceInfo()))
-                <li class="sessions-item @if ($current) is-current @endif">
+                <li class="sessions-item @if ($current) sessions-item--current @endif">
                     <span class="sessions-device">@include('sessions::partials.icon', ['type' => $session->deviceIcon()])</span>
                     <div class="sessions-body">
                         <p class="sessions-title">

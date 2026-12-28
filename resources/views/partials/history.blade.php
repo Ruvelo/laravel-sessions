@@ -10,7 +10,7 @@
         <ul class="sessions-history">
             @foreach ($signIns as $signIn)
                 @php($automation = $signIn->automation())
-                <li class="sessions-history-item @unless ($signIn->succeeded) is-failed @endunless">
+                <li class="sessions-history-item @unless ($signIn->succeeded) sessions-history-item--failed @endunless">
                     <span class="sessions-dot" aria-hidden="true"></span>
                     <div>
                         <p class="sessions-title">

@@ -140,7 +140,40 @@ Laravel keeps one remember token per user, not one per browser. So when a sessio
 
 ### The page
 
-At `/settings/sessions` (`SESSIONS_PATH`), in the package's own layout. To put it in your app's layout, set `layout` to your layout view; the page fills its `content` section (`section`). Or turn the routes off and embed `<x-sessions::list />` wherever you like.
+At `/settings/sessions` (`SESSIONS_PATH`), as a page of its own. Or turn the routes off and embed `<x-sessions::list />` wherever you like.
+
+### Making it look like your app
+
+Two lines in `.env` put the page, and the "Was this you?" page, inside your own layout, under your header and above your footer:
+
+```
+SESSIONS_LAYOUT=layouts.app
+SESSIONS_SECTION=content
+```
+
+`SESSIONS_LAYOUT` is your Blade layout and `SESSIONS_SECTION` the section it prints the page in (`content` by default, even if your pages already use that name). The styles are printed at the top of the page; set `SESSIONS_HEAD_SECTION=head` to put them in your layout's `<head>` section instead. Page titles go in your layout's `title` section.
+
+Then give it your colours, once, in your own CSS:
+
+```css
+:root {
+    --ruvelo-bg: var(--your-background);
+    --ruvelo-ink: var(--your-text);
+    --ruvelo-line: var(--your-borders);
+    --ruvelo-muted: var(--your-secondary-text);
+    --ruvelo-accent: var(--your-brand);
+    --ruvelo-on-accent: #fff;            /* text on the accent */
+    --ruvelo-font: var(--your-font);
+    --ruvelo-mono: var(--your-code-font);
+    --ruvelo-radius: 10px;
+}
+```
+
+Point them at your own variables and the page follows your dark mode, whatever switches it. Every one is optional; the other shades are worked out from them. `<x-sessions::list />` takes them too, and looks as before without them. The styles don't change your page: every rule is on the package's own `sessions-` classes, inside `.ruvelo-sessions`, so to change one, add yours (`.ruvelo-sessions .sessions-page h1 { … }`).
+
+These settings are shared by every Ruvelo package with pages: `RUVELO_LAYOUT`, `RUVELO_SECTION` and `RUVELO_HEAD_SECTION` work for all of them, and the `SESSIONS_*` ones override them for this package alone. Nothing is copied into your app, so updates keep working. A config published before 1.2, with `layout` as a view name and `section` beside it, still works.
+
+Without `SESSIONS_LAYOUT` the page stands on its own in the Ruvelo house style, light or dark with the system. To change it beyond that, publish the views (`php artisan vendor:publish --tag=sessions-views`) and edit them in `resources/views/vendor/sessions`; you then keep them up to date yourself.
 
 The inline `<style>` tags carry your CSP nonce when you set one with `Vite::useCspNonce()`.
 
@@ -255,7 +288,7 @@ php artisan vendor:publish --tag=sessions-config
 | `routes` | `true` | Register the page and email routes |
 | `path` | `'settings/sessions'` | Where the page lives (`SESSIONS_PATH`) |
 | `domain`, `middleware` | `null`, `['web']` | Route domain and middleware |
-| `layout`, `section` | `null`, `'content'` | Your layout view, and the section the page fills |
+| `layout.view`, `layout.section`, `layout.head_section` | `null`, `'content'`, `null` | Your layout, the section the page fills, and the one for its styles (`SESSIONS_LAYOUT`, `SESSIONS_SECTION`, `SESSIONS_HEAD_SECTION`) |
 | `history` | `20` | Sign-ins shown in the history |
 | `api.enabled` | `true` | The JSON API (`SESSIONS_API`) |
 | `api.prefix`, `api.middleware` | `'api/sessions'`, `['web']` | Its URL and middleware |

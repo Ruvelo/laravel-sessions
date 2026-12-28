@@ -1,6 +1,33 @@
 @once
 <style @if (\Illuminate\Support\Facades\Vite::cspNonce()) nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}" @endif>
-    @include('sessions::partials.tokens', ['scope' => '.sessions-page', 'system' => '.sessions-layout .sessions-page, .sessions-page.sessions-theme-system'])
+@if ($embedded ?? false)
+    /* Inside your layout: your site's colours through the --ruvelo-* variables, the rest worked out from them. */
+    :where(.ruvelo-sessions) {
+        --sessions-bg: var(--ruvelo-bg, #ffffff);
+        --sessions-ink: var(--ruvelo-ink, #16162a);
+        --sessions-line: var(--ruvelo-line, color-mix(in srgb, var(--sessions-ink) 12%, var(--sessions-bg)));
+        --sessions-accent: var(--ruvelo-accent, #3d4eff);
+        --sessions-on-accent: var(--ruvelo-on-accent, #ffffff);
+        --sessions-subtle: color-mix(in srgb, var(--sessions-ink) 3%, var(--sessions-bg));
+        --sessions-muted: color-mix(in srgb, var(--sessions-ink) 6%, var(--sessions-bg));
+        --sessions-text-2: var(--ruvelo-muted, color-mix(in srgb, var(--sessions-ink) 72%, var(--sessions-bg)));
+        --sessions-text-3: color-mix(in srgb, var(--sessions-text-2) 75%, var(--sessions-bg));
+        --sessions-accent-2: var(--ruvelo-accent-2, var(--sessions-accent));
+        --sessions-accent-ink: color-mix(in srgb, var(--sessions-accent) 80%, var(--sessions-ink));
+        --sessions-accent-soft: color-mix(in srgb, var(--sessions-accent) 12%, var(--sessions-bg));
+        --sessions-danger: #e5384f;
+        --sessions-danger-soft: color-mix(in srgb, #e5384f 14%, var(--sessions-bg));
+        --sessions-warn: color-mix(in srgb, #c27a00 75%, var(--sessions-ink));
+        --sessions-warn-soft: color-mix(in srgb, #f5a623 16%, var(--sessions-bg));
+        --sessions-ok: color-mix(in srgb, #1fa463 75%, var(--sessions-ink));
+        --sessions-radius: var(--ruvelo-radius, 8px);
+        --sessions-radius-lg: calc(var(--sessions-radius) * 1.75);
+        --sessions-sans: var(--ruvelo-font, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+        --sessions-mono: var(--ruvelo-mono, ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace);
+    }
+@else
+    @include('sessions::partials.tokens', ['scope' => '.sessions-page', 'system' => 'body.ruvelo-sessions .sessions-page, .sessions-page.sessions-theme-system', 'yours' => $yours ?? false])
+@endif
     .sessions-page { color: var(--sessions-ink); font: 400 15px/1.6 var(--sessions-sans); -webkit-font-smoothing: antialiased; }
     .sessions-page.sessions-embed { font: inherit; }
     .sessions-page *, .sessions-page *::before, .sessions-page *::after { box-sizing: border-box; }
@@ -39,10 +66,10 @@
     .sessions-list { margin-top: .75rem; }
     .sessions-item { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: .9rem; align-items: center; padding: .9rem 1rem; border-radius: var(--sessions-radius-lg); border: 1px solid transparent; }
     .sessions-item:hover { background: var(--sessions-subtle); }
-    .sessions-item.is-current { background: color-mix(in srgb, var(--sessions-accent-soft) 60%, transparent); }
+    .sessions-item.sessions-item--current { background: color-mix(in srgb, var(--sessions-accent-soft) 60%, transparent); }
     .sessions-item form { margin: 0; }
     .sessions-device { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--sessions-muted); color: var(--sessions-text-2); }
-    .sessions-item.is-current .sessions-device { background: var(--sessions-accent-soft); color: var(--sessions-accent-ink); }
+    .sessions-item.sessions-item--current .sessions-device { background: var(--sessions-accent-soft); color: var(--sessions-accent-ink); }
     .sessions-device svg { width: 1.15rem; height: 1.15rem; }
     .sessions-body { min-width: 0; }
     .sessions-title { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; font-weight: 500; color: var(--sessions-ink); line-height: 1.4; overflow-wrap: anywhere; }
@@ -57,7 +84,7 @@
     .sessions-history-item { display: grid; grid-template-columns: 1rem minmax(0, 1fr); gap: .75rem; padding: .7rem .25rem; border-bottom: 1px solid var(--sessions-line); }
     .sessions-history-item:last-child { border-bottom: 0; }
     .sessions-dot { width: .5rem; height: .5rem; margin-top: .5rem; border-radius: 50%; background: var(--sessions-ok); }
-    .sessions-history-item.is-failed .sessions-dot { background: var(--sessions-danger); }
+    .sessions-history-item.sessions-history-item--failed .sessions-dot { background: var(--sessions-danger); }
     .sessions-history-item .sessions-title { font-size: .9rem; }
 
     .sessions-empty { padding: 1.5rem 0 .5rem; color: var(--sessions-text-3); font-size: .9rem; }

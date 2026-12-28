@@ -38,10 +38,22 @@ final class SessionsServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'sessions');
         Blade::component(SessionList::class, 'sessions::list');
 
-        View::composer(['sessions::index', 'sessions::secure'], function ($view): void {
+        View::composer(['sessions::layout', 'sessions::index', 'sessions::secure'], function ($view): void {
             $layout = config('sessions.layout');
-            $view->with('sessionsLayout', is_string($layout) && $layout !== '' ? $layout : 'sessions::layout');
-            $view->with('sessionsSection', (string) config('sessions.section', 'content'));
+
+            // A config published before 1.2 has `layout` as a view name and `section` beside it.
+            if (! is_array($layout)) {
+                $layout = ['view' => $layout, 'section' => config('sessions.section')];
+            }
+
+            $host = is_string($layout['view'] ?? null) && $layout['view'] !== '' ? $layout['view'] : null;
+            $head = $layout['head_section'] ?? null;
+
+            $view->with('sessionsHost', $host);
+            $view->with('sessionsSection', is_string($layout['section'] ?? null) && $layout['section'] !== '' ? $layout['section'] : 'content');
+            $view->with('sessionsHead', is_string($head) && $head !== '' ? $head : null);
+            // Views published before 1.2 extend this one.
+            $view->with('sessionsLayout', $host ?? 'sessions::layout');
         });
 
         Event::listen(Login::class, [Tracker::class, 'signedIn']);
