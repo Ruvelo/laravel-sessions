@@ -120,14 +120,14 @@ final class SessionsPageTest extends TestCase
         $this->assertNotNull($other->fresh()?->ended_at);
     }
 
-    public function test_the_page_can_sit_in_the_apps_layout(): void
+    public function test_a_config_published_before_the_layout_block_still_works(): void
     {
         $this->app['view']->addNamespace('host', __DIR__.'/../Fixtures/views');
         config()->set('sessions.layout', 'host::app');
         config()->set('sessions.section', 'main');
         $this->signIn($this->user());
 
-        $this->get('/settings/sessions')->assertOk()->assertSee('<div id="host-app">', false)->assertSee('Chrome on macOS');
+        $this->get('/settings/sessions')->assertOk()->assertSeeInOrder(['<div id="host-app">', 'ruvelo-sessions--embedded', 'Chrome on macOS'], false);
     }
 
     public function test_the_list_drops_into_a_page_of_your_own(): void
@@ -150,11 +150,11 @@ final class SessionsPageTest extends TestCase
         // with no dark mode, the list stays light.
         $embedded = (string) $this->blade('<x-sessions::list />');
         $this->assertStringContainsString(':root.dark .sessions-page', $embedded);
-        $this->assertStringContainsString(':is(.sessions-layout .sessions-page, .sessions-page.sessions-theme-system)', $embedded);
+        $this->assertStringContainsString(':is(body.ruvelo-sessions .sessions-page, .sessions-page.sessions-theme-system)', $embedded);
         $this->assertStringContainsString('class="sessions-page sessions-embed"', $embedded);
 
         $this->assertStringContainsString('class="sessions-page sessions-embed sessions-theme-system"', (string) $this->blade('<x-sessions::list theme="system" />'));
-        $this->get('/settings/sessions')->assertSee('<body class="sessions-layout">', false);
+        $this->get('/settings/sessions')->assertSee('<body class="ruvelo-sessions">', false);
     }
 
     public function test_the_list_renders_nothing_for_guests(): void

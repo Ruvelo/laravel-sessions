@@ -119,10 +119,15 @@ return [
     | your `login` route if you have one, and get a 403 if you don't. Set
     | `routes` to false to register your own (copy routes/web.php).
     |
-    | `layout`: the page uses the package's own layout. To put it inside
-    | your app's chrome, name your layout view; the page fills `section`
-    | (and a `title` section). Or embed <x-sessions::list /> in a page of
-    | your own, such as the starter kits' Security settings.
+    | `layout`: by default the pages stand on their own. Name one of your
+    | layouts (e.g. `layouts.app`) and they sit inside that layout's
+    | `section`, under your header and above your footer, with the title in
+    | its `title` section. Their styles go in `head_section` if you name
+    | one, else at the top of the page. They take your colours from the
+    | --ruvelo-* CSS variables (see the README). The RUVELO_* settings are
+    | shared by every Ruvelo package with pages. Or embed
+    | <x-sessions::list /> in a page of your own, such as the starter kits'
+    | Security settings.
     |
     */
 
@@ -134,9 +139,11 @@ return [
 
     'middleware' => ['web'],
 
-    'layout' => null,
-
-    'section' => 'content',
+    'layout' => [
+        'view' => env('SESSIONS_LAYOUT', env('RUVELO_LAYOUT')),
+        'section' => env('SESSIONS_SECTION', env('RUVELO_SECTION', 'content')),
+        'head_section' => env('SESSIONS_HEAD_SECTION', env('RUVELO_HEAD_SECTION')),
+    ],
 
     'history' => 20,
 

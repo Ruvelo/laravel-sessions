@@ -1,9 +1,8 @@
-@extends($sessionsLayout)
+@extends('sessions::layout')
 
 @section('title', __('sessions::sessions.title'))
 
-@section($sessionsSection)
-@include('sessions::partials.styles')
+@section('content')
 <div class="sessions-page">
     <main class="sessions-main">
         @include('sessions::partials.flash')
